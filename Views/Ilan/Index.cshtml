@@ -1,0 +1,45 @@
+@model List<Ilan>
+@{ ViewData["Title"] = "İlanlarım"; }
+
+<div class="animate__animated animate__fadeIn">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-megaphone text-theme"></i> İlanlarım</h2>
+        <a href="/Ilan/Create" class="btn btn-theme"><i class="bi bi-plus-lg"></i> Yeni İlan</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-megaphone text-muted" style="font-size: 4rem;"></i>
+            <p class="text-muted mt-3">Henüz ilanınız yok.</p>
+            <a href="/Ilan/Create" class="btn btn-theme"><i class="bi bi-plus-circle"></i> İlan Ver</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var ilan in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 @(ilan.YayindaMi ? "border-start border-success border-4" : "border-start border-secondary border-4")">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-info">@ilan.Kategori</span>
+                                <span class="badge @(ilan.YayindaMi ? "bg-success" : "bg-secondary")">@(ilan.YayindaMi ? "Yayında" : "Pasif")</span>
+                            </div>
+                            <h5 class="card-title">@ilan.Baslik</h5>
+                            <p class="text-muted small">@(ilan.Aciklama.Length > 100 ? ilan.Aciklama.Substring(0, 100) + "..." : ilan.Aciklama)</p>
+                            <hr>
+                            <p class="fw-bold text-theme">@ilan.Fiyat.ToString("N2") TL</p>
+                            <small class="text-muted"><i class="bi bi-clock"></i> @ilan.TeslimSuresi</small>
+                            <div class="btn-group w-100 mt-2">
+                                <a href="/Ilan/Edit/@ilan.Id" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                                <a href="/Ilan/Delete/@ilan.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

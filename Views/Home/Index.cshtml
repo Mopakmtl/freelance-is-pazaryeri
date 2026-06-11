@@ -1,0 +1,78 @@
+@model List<Ilan>
+@{ ViewData["Title"] = "Ana Sayfa"; }
+
+<div class="animate__animated animate__fadeIn">
+    <div class="p-5 mb-4 bg-theme text-white rounded-4 shadow">
+        <h1 class="display-4 fw-bold"><i class="bi bi-briefcase"></i> Freelance İş Pazarı</h1>
+        <p class="lead">Yeteneğinizi paraya çevirin, projenizi hayata geçirin.</p>
+        @if (Context.Session.GetString("KullaniciRol") == "Yazilimci")
+        {
+            <a href="/Ilan/Create" class="btn btn-light btn-lg mt-2"><i class="bi bi-plus-circle"></i> İlan Ver</a>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0"><i class="bi bi-star text-theme"></i> Öne Çıkan İlanlar</h3>
+        @if (Context.Session.GetString("KullaniciRol") == "Yazilimci")
+        {
+            <a href="/Ilan/Create" class="btn btn-theme"><i class="bi bi-plus-lg"></i> Yeni İlan</a>
+        }
+    </div>
+
+    <form method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-8">
+                <input type="text" name="search" class="form-control" placeholder="İlan ara..." value="@ViewBag.Search">
+            </div>
+            <div class="col-md-3">
+                <select name="kategori" class="form-select">
+                    <option value="">Tüm Kategoriler</option>
+                    @foreach (var kat in ViewBag.Kategoriler)
+                    {
+                        <option value="@kat" selected="@(ViewBag.Kategori == kat)">@kat</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-theme w-100"><i class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-emoji-frown text-muted" style="font-size: 4rem;"></i>
+            <p class="text-muted mt-3">İlan bulunamadı.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var ilan in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-info">@ilan.Kategori</span>
+                                <h5 class="text-theme mb-0">@ilan.Fiyat.ToString("N2") TL</h5>
+                            </div>
+                            <h5 class="card-title">@ilan.Baslik</h5>
+                            <p class="card-text text-muted small">@(ilan.Aciklama.Length > 100 ? ilan.Aciklama.Substring(0, 100) + "..." : ilan.Aciklama)</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="bi bi-person"></i> @ilan.Kullanici?.AdSoyad</small>
+                                <small class="text-muted"><i class="bi bi-clock"></i> @ilan.TeslimSuresi</small>
+                            </div>
+                            @if (Context.Session.GetInt32("KullaniciId") != null && Context.Session.GetString("KullaniciRol") == "Musteri")
+                            {
+                                <a href="/Siparis/SatinAl?ilanId=@ilan.Id" class="btn btn-theme btn-sm w-100 mt-3"><i class="bi bi-cart-plus"></i> Satın Al</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

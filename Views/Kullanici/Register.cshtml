@@ -1,0 +1,44 @@
+@model Kullanici
+@{ ViewData["Title"] = "Kayıt Ol"; }
+
+<div class="row justify-content-center animate__animated animate__fadeIn">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-theme text-white text-center py-3">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Kayıt Ol</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="AdSoyad" class="form-label"></label>
+                        <input asp-for="AdSoyad" class="form-control form-control-lg" placeholder="Adınız Soyadınız">
+                        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control form-control-lg" placeholder="ornek@email.com">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Sifre" class="form-label"></label>
+                        <input asp-for="Sifre" class="form-control form-control-lg" type="password" placeholder="••••••••">
+                        <span asp-validation-for="Sifre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Rol" class="form-label"></label>
+                        <select asp-for="Rol" class="form-select form-select-lg">
+                            <option value="Musteri">Müşteri</option>
+                            <option value="Yazilimci">Yazılımcı</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-theme btn-lg w-100 mt-3"><i class="bi bi-person-check"></i> Kayıt Ol</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/Kullanici/Login" class="text-decoration-none">Zaten hesabınız var mı?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { @await Html.PartialAsync("_ValidationScriptsPartial") }

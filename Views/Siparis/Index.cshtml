@@ -1,0 +1,60 @@
+@model List<Siparis>
+@{ ViewData["Title"] = "Siparişlerim"; }
+
+<div class="animate__animated animate__fadeIn">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-cart text-theme"></i> Siparişlerim</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
+            <p class="text-muted mt-3">Henüz siparişiniz bulunmuyor.</p>
+            <a href="/" class="btn btn-theme"><i class="bi bi-briefcase"></i> İlanlara Göz At</a>
+        </div>
+    }
+    else
+    {
+        <div class="timeline">
+            @foreach (var siparis in Model)
+            {
+                <div class="timeline-item">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title">@siparis.Ilan?.Baslik</h5>
+                                    <p class="text-muted small mb-1">
+                                        <i class="bi bi-person"></i>
+                                        @(siparis.Musteri?.AdSoyad ?? siparis.Ilan?.Kullanici?.AdSoyad ?? "Bilinmiyor")
+                                    </p>
+                                    <p class="text-muted small mb-1"><i class="bi bi-calendar"></i> @siparis.SiparisTarihi.ToShortDateString()</p>
+                                    <p class="fw-bold text-theme mb-0">@siparis.Ilan?.Fiyat.ToString("N2") TL</p>
+                                </div>
+                                <div>
+                                    @if (siparis.Durum == "Beklemede")
+                                    {
+                                        <span class="badge bg-warning text-dark">Beklemede</span>
+                                        <form method="post" action="/Siparis/SiparisiTamamla" class="mt-2">
+                                            <input type="hidden" name="id" value="@siparis.Id">
+                                            <button type="submit" class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i> Tamamla</button>
+                                        </form>
+                                    }
+                                    else if (siparis.Durum == "Yapiliyor")
+                                    {
+                                        <span class="badge bg-info text-white">Yapılıyor</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Tamamlandı</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
